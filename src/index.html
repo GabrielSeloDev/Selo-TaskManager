@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css"> 
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <h1>Projeto em obra</h1>
+
+    <div class="modal fade" id="modalCriarGrupo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Criar grupo</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="nomeGrupo">Nome do grupo</label>
+                        <input class="form-control" type="text" id="nomeGrupo" placeholder="Ex: Trabalho, Estudos...">
+                    </div>
+                    <div class="mb-3">
+                        <label for="corGrupo">Cor do grupo</label>
+                        <input class="form-control form-control-color" type="color" id="corGrupo" value="#6366f1">
+                    </div>
+                    <div class="mb-3 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" id="btnSalvarGrupo">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCriarGrupo">
+        Abrir Modal de Teste
+    </button>
+
+    <script src="./renderer/bootstrap.bundle.min.js"></script>
+    <script src="./renderer/renderer.js"></script>
+</body>
+</html>
