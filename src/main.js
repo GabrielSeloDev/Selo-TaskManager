@@ -49,8 +49,22 @@ app.on('window-all-closed', () => {
   
 });
 
-ipcMain.on('salvarNovoGrupo', (event, dados) => {
+// função para salvar os dados do grupo
+ipcMain.handle('grupo:salvar', (event, dados) => {
   console.log('Dados recebidos:', dados);
+  // desempacota os dados
+  const {nome, cor_grupo} = dados
+
+  // prepara a quary
+  const inserir = db.prepare("insert into tb_grupoTarefa (nome, cor_grupo) values (?, ?)");
+  
+  // executa com os valores reais
+  const resultado = inserir.run(nome, cor_grupo)
+
+  console.log('dados do grupo salvos com sucesso')
+
+  // retorna a id do ultimo grupo criado
+  return resultado.lastInsertRowid
   
 });
 
