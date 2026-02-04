@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
-const Database = require('better-sqlite3');
-const fs = require('fs');
 const path = require('path');
+const fs = require('fs');
+const dbManager = require(path.join(__dirname, 'database', 'db-manager.js'));
  
 let db;
 
@@ -21,24 +21,8 @@ function createWindow() {
 }
 
 
-// função para ligar conectar o banco de dados
-const setupDatabase = () => {
-  // cria/conecta no banco de dados
-  let newDB = new Database('stm.db');
-  // localiza o caminho do esquema
-  const caminhoSchema = path.join(__dirname, 'database', 'schema.sql');
-  // lê o texto do arquivo
-  const conteudoSql = fs.readFileSync(caminhoSchema, 'utf8');
-  // executa
-  newDB.exec(conteudoSql);
-
-  console.log('Banco de dados configurado com sucesso!')
-  return(newDB)
-}
-
-
 app.whenReady().then(() => {
-  db = setupDatabase();
+  db = dbManager.setupDatabase();
   createWindow();
   
   // registra o clique no ícone do Dock (somente no macOS)
