@@ -23,7 +23,7 @@ const nomeGrupo = document.getElementById('nomeGrupo');
 const corGrupo = document.getElementById('corGrupo');
 const btnSalvarGrupo = document.getElementById('btnSalvarGrupo');
 
-btnSalvarGrupo.addEventListener('click', () => {
+btnSalvarGrupo.addEventListener('click', async () => {
     const nome = nomeGrupo.value.trim();
     const cor = corGrupo.value;
 
@@ -32,7 +32,7 @@ btnSalvarGrupo.addEventListener('click', () => {
         return;
     }
 
-    window.api.enviar('salvarNovoGrupo', {nome, cor});
+    await window.api.grupos.salvar({nome, cor});
 
     console.log('Dados do novo grupo foram despachados com sucesso!');
 
